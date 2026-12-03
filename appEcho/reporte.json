@@ -4,7 +4,7 @@
   "observacionGeneral": "Inspeccion general del almacen floral",
   "items": [
     {
-      "nombreFlor": "Rosas Inglesas Rosadas",
+      "nombreFlor": "Rosas Inglesas Rojas",
       "estadoConservacion": "BUENO",
       "pedirMasFlores": "No"
     },
@@ -16,6 +16,11 @@
     {
       "nombreFlor": "Girasol",
       "estadoConservacion": "REGULAR",
+      "pedirMasFlores": "Si"
+    },
+    {
+      "nombreFlor": "Gerberas",
+      "estadoConservacion": "MALO",
       "pedirMasFlores": "Si"
     }
   ]

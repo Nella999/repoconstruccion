@@ -57,11 +57,11 @@ public class ComponentMensajeConsumidor {
             );
 
             System.out.println(
-                "¿Pedir más flores?: " + item.pedirMasFlores()
-            );
-
-            System.out.println(
                 "Estado: " + item.estadoConservacion()
+            );
+            
+            System.out.println(
+                "¿Pedir más flores?: " + item.pedirMasFlores()
             );
         }
 
