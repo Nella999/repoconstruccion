@@ -53,7 +53,7 @@ public class InspeccionController {
         jmsTemplate.convertAndSend(COLA, json);
 
         System.out.println(
-            ">>> MENSAJE ENVIADO CORRECTAMENTE A MQ"
+            ">>> MENSAJE ENVIADO A MQ"
         );
 
         return Map.of(

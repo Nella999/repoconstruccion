@@ -19,10 +19,10 @@ public class ComponentMensajeConsumidor {
             throws Exception {
 
         System.out.println("\n================================");
-        System.out.println(" MENSAJE RECIBIDO DESDE MQ");
+        System.out.println(" MENSAJE RECIBIDO");
         System.out.println("================================");
 
-        // Mostrar el JSON recibido
+        // Mostrar JSON
         System.out.println("JSON recibido: " + mensaje);
 
         // Convertir JSON a objeto Java

@@ -2,9 +2,9 @@
 
 ## 1. Requisitos
 
-- Java 25
-- Maven
-- Node.js y Angular CLI
+- Java 25 (java --install)
+- Maven (sudo apt update && sudo apt install -y maven)
+- Node.js y Angular CLI ()
 - Apache ActiveMQ Artemis
 
 ## 2. Iniciar los servicios
@@ -13,7 +13,25 @@ Se deben abrir **3 terminales en GitHub Codespaces**.
 
 ### Terminal 1: Apache ActiveMQ Artemis
 
+Crear dirección :
+```bash
+~/artemis-broker/bin/artemis address create \
+--name cola.inspeccion.floral \
+--anycast \
+--user admin \
+--password admin
+```
+Crear cola: 
+```bash
+~/artemis-broker/bin/artemis queue create \
+--name cola.inspeccion.floral \
+--address cola.inspeccion.floral \
+--anycast \
+--durable \
+--user admin \
+--password admin
 Comprobar si está iniciado:
+```
 
 ```bash
 ~/artemis-broker/bin/artemis-service status
