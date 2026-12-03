@@ -1,112 +1,75 @@
-# Ejecución del proyecto AppEcho – Spring Boot + Angular + ActiveMQ Artemis
+# appEcho Backend - Spring Boot + Gradle + Apache ActiveMQ Artemis
 
-## 1. Requisitos
+## Requisitos
+- Java 25
+- GitHub Codespaces o Linux/macOS
+- Apache ActiveMQ Artemis en `tcp://localhost:61616`
 
-- Java 25 (java --install)
-- Maven (sudo apt update && sudo apt install -y maven)
-- Node.js y Angular CLI ()
-- Apache ActiveMQ Artemis
-
-## 2. Iniciar los servicios
-
-Se deben abrir **3 terminales en GitHub Codespaces**.
-
-### Terminal 1: Apache ActiveMQ Artemis
-
-Crear dirección :
-```bash
-~/artemis-broker/bin/artemis address create \
---name cola.inspeccion.floral \
---anycast \
---user admin \
---password admin
-```
-Crear cola: 
-```bash
-~/artemis-broker/bin/artemis queue create \
---name cola.inspeccion.floral \
---address cola.inspeccion.floral \
---anycast \
---durable \
---user admin \
---password admin
-Comprobar si está iniciado:
-```
+## 1. Iniciar Artemis
+En una terminal:
 
 ```bash
 ~/artemis-broker/bin/artemis-service status
 ```
 
-Si está detenido, iniciar:
+Si está detenido:
 
 ```bash
 ~/artemis-broker/bin/artemis-service start
 ```
 
-Comprobar que existe la cola:
+Comprobar que la cola floral existe:
 
 ```bash
 ~/artemis-broker/bin/artemis queue stat --user admin --password admin
 ```
 
-Buscar la cola:
+La cola usada por appEcho es `cola.inspeccion.floral`. Si no aparece, crearla:
 
-```text
-cola.inspeccion.floral
+```bash
+~/artemis-broker/bin/artemis address create --name cola.inspeccion.floral --anycast --user admin --password admin
 ```
 
-### Terminal 2: Backend – Spring Boot
+Si indica que la dirección ya existe, continuar:
 
-Ingresar a la carpeta:
+```bash
+~/artemis-broker/bin/artemis queue create --name cola.inspeccion.floral --address cola.inspeccion.floral --anycast --durable --user admin --password admin
+```
+
+## 2. Ejecutar el backend
+Desde la carpeta backend:
 
 ```bash
 cd /workspaces/repoconstruccion/appEcho/backend
+chmod +x gradlew
+./gradlew bootRun
 ```
 
-Ejecutar:
+Spring Boot queda disponible en el puerto 8080.
 
-```bash
-mvn spring-boot:run
-```
-
-Esperar el mensaje:
-
-```text
-Started BackendApplication
-```
-
-Backend disponible en el puerto **8080**.
-
-### Terminal 3: Frontend – Angular
-
-Ingresar a la carpeta:
+## 3. Enviar un reporte de inspección floral
+Con el backend iniciado, desde otra terminal ubicada en `appEcho`:
 
 ```bash
 cd /workspaces/repoconstruccion/appEcho
-```
-
-Ejecutar:
-
-```bash
-ng serve --host 0.0.0.0
-```
-
-Abrir el puerto **4200** desde la pestaña PORTS de Codespaces.
-
-## 3. Probar el envío de mensajes MQ
-
-Abrir una cuarta terminal y ejecutar:
-
-```bash
 curl -X POST http://localhost:8080/api/inspecciones/enviar -H "Content-Type: application/json" -d @reporte.json
 ```
 
-## 4. Puertos utilizados
+El consumidor escucha `cola.inspeccion.floral` y muestra en la terminal del backend los datos generales y las flores inspeccionadas.
 
+## 4. Flujo de mensajería
+1. El endpoint REST recibe el reporte floral.
+2. Jackson convierte el objeto a JSON.
+3. `JmsTemplate.convertAndSend()` publica el JSON en `cola.inspeccion.floral`.
+4. `@JmsListener` recibe el mensaje y Jackson lo convierte a `InspeccionRequest`.
+5. El consumidor imprime responsable, fecha, observación y los datos de cada flor.
+
+Los elementos de cada flor son `nombreFlor`, `estadoConservacion` y `pedirMasFlores`.
+
+## Puertos
 | Servicio | Puerto |
 |---|---:|
 | Angular | 4200 |
 | Spring Boot | 8080 |
-| Artemis Web Console | 8161 |
-| Artemis MQ | 61616 |
-
+| Artemis Console | 8161 |
+| Artemis JMS | 61616 |
