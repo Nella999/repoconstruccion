@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 
+@SuppressWarnings("unused")
 @RestController 
 public class ControllerRepuesto {
     ServiceRepuesto serviceRepuesto;

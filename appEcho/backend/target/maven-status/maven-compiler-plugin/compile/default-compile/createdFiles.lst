@@ -1,4 +1,9 @@
 pe/edu/uls/appecho/ProductoController.class
 pe/edu/uls/appecho/BackendApplication.class
+pe/edu/uls/appecho/consumer/ComponentMensajeConsumidor.class
+pe/edu/uls/appecho/dto/ItemInspeccion.class
+pe/edu/uls/appecho/controller/InspeccionController.class
+pe/edu/uls/appecho/dto/InspeccionRequest.class
+pe/edu/uls/appecho/config/ArtemisConfig.class
 pe/edu/uls/appecho/Producto.class
 pe/edu/uls/appecho/ProductoRequest.class

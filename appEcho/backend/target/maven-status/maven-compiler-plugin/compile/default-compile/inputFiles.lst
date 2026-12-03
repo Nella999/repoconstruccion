@@ -2,3 +2,8 @@
 /workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/Producto.java
 /workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/ProductoController.java
 /workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/ProductoRequest.java
+/workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/config/ArtemisConfig.java
+/workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/consumer/ComponentMensajeConsumidor.java
+/workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/controller/InspeccionController.java
+/workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/dto/InspeccionRequest.java
+/workspaces/repoconstruccion/appEcho/backend/src/main/java/pe/edu/uls/appecho/dto/ItemInspeccion.java

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
+@SuppressWarnings("unused")
 @RestController
 public class ControllerProducto {
     //cambiar a PathVariable y ponerle un name 

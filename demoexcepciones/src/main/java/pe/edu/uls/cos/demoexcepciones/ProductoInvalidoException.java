@@ -5,4 +5,12 @@ public class ProductoInvalidoException extends RuntimeException{
         super(msg);
     }
 
+    public ProductoInvalidoException(Object msg) {
+        //TODO Auto-generated constructor stub
+    }
+
+    public ProductoInvalidoException(Object msg) {
+        //TODO Auto-generated constructor stub
+    }
+
 }
