@@ -1,6 +1,6 @@
 {
   "responsable": "Brunella Alor",
-  "fechaInspeccion": "2026-12-02",
+  "fechaInspeccion": "2026-12-03",
   "observacionGeneral": "Inspeccion general del almacen floral",
   "items": [
     {
@@ -22,6 +22,11 @@
       "nombreFlor": "Gerberas",
       "estadoConservacion": "MALO",
       "pedirMasFlores": "Si"
+    },
+    {
+      "nombreFlor": "Lirios",
+      "estadoConservacion": "BUENO",
+      "pedirMasFlores": "No"
     }
   ]
 }
