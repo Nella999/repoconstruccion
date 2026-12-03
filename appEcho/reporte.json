@@ -1,0 +1,22 @@
+{
+  "responsable": "Brunella Alor",
+  "fechaInspeccion": "2026-12-02",
+  "observacionGeneral": "Inspeccion general del almacen floral",
+  "items": [
+    {
+      "nombreFlor": "Rosas Inglesas Rosadas",
+      "estadoConservacion": "BUENO",
+      "pedirMasFlores": "No"
+    },
+    {
+      "nombreFlor": "Tulipan",
+      "estadoConservacion": "BUENO",
+      "pedirMasFlores": "No"
+    },
+    {
+      "nombreFlor": "Girasol",
+      "estadoConservacion": "REGULAR",
+      "pedirMasFlores": "Si"
+    }
+  ]
+}
